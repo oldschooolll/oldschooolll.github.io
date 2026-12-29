@@ -56,7 +56,7 @@ document.getElementById("crypto").style.display = "none";
   var status = document.getElementById("goldhenStatus");
   var label = document.getElementById("goldhenStatusText");
   if (!status || !label) return;
-  var match = navigator.userAgent.match(/PlayStation 4[ /]([\\d.]+)/i);
+  var match = navigator.userAgent.match(/PlayStation 4[ /]([\d.]+)/i);
   if (match) {
     status.className = "goldhen-status status-waiting";
     label.textContent = "PS4 detected · Firmware " + match[1] + " · GoldHEN status updates in the host";
