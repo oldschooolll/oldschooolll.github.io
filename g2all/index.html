@@ -63,10 +63,39 @@ if (!isPS4) {
 </script>
 <h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</h1>
 <hr>
+<div id="goldhenStatus" class="goldhen-status status-waiting" role="status" aria-live="polite">
+  <span class="status-dot"></span>
+  <span id="goldhenStatusText">GoldHEN is loading...</span>
+</div>
 <br>
 <h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN v2.4b19.3... Please Wait</h1>
 <h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc ...</h1>
 <script>
+</script>
+<script>
+(function () {
+  var message = document.getElementById("msgs");
+  var status = document.getElementById("goldhenStatus");
+  var label = document.getElementById("goldhenStatusText");
+  if (!message || !status || !label) return;
+  function updateStatus() {
+    var value = (message.textContent || "").trim();
+    var lower = value.toLowerCase();
+    status.className = "goldhen-status";
+    if (/loaded|successfully loaded|goldhen.*loaded/.test(lower)) {
+      status.classList.add("status-online");
+      label.textContent = "GoldHEN is active";
+    } else if (/error|not found|unsupported|failed|only for ps4/.test(lower)) {
+      status.classList.add("status-error");
+      label.textContent = value || "GoldHEN could not start";
+    } else {
+      status.classList.add("status-waiting");
+      label.textContent = value || "Waiting for GoldHEN...";
+    }
+  }
+  updateStatus();
+  new MutationObserver(updateStatus).observe(message, { childList: true, subtree: true, characterData: true });
+})();
 </script>
 </body>
 </html>
