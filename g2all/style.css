@@ -95,3 +95,30 @@ hr {
         background-size: 100% 100%, 100% 780px;
     }
 }
+
+
+.goldhen-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    max-width: calc(100% - 36px);
+    margin: 4px auto 10px;
+    padding: 10px 16px;
+    border: 1px solid #3a3d42;
+    border-radius: 7px;
+    background: #14171b;
+    color: #d9dde3;
+    font: 14px/1.4 Arial, sans-serif;
+    box-sizing: border-box;
+}
+.status-dot {
+    width: 9px;
+    height: 9px;
+    flex: 0 0 9px;
+    border-radius: 50%;
+    background: #e2ad38;
+}
+.status-online .status-dot { background: #32c66b; box-shadow: 0 0 9px #32c66b; }
+.status-error .status-dot { background: #e05252; box-shadow: 0 0 9px #e05252; }
+.status-waiting .status-dot { background: #e2ad38; box-shadow: 0 0 9px #e2ad38; }
