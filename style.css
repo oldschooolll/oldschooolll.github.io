@@ -1,5 +1,5 @@
 html {
-    background-image: url('img.jpg');
+    background-image: none;
     background-position: center;
     background-size: cover;
     background-attachment: fixed;
@@ -89,3 +89,31 @@ a {
 .btn-multi:hover {
     background-color: #daa520;
 }
+
+.goldhen-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    max-width: calc(100% - 36px);
+    margin: 4px auto 10px;
+    padding: 10px 16px;
+    border: 1px solid #3a3d42;
+    border-radius: 7px;
+    background: #14171b;
+    color: #d9dde3;
+    font: 14px/1.4 Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    flex: 0 0 9px;
+    border-radius: 50%;
+    background: #8a929c;
+    box-shadow: 0 0 8px currentColor;
+}
+
+.status-waiting .status-dot { background: #e2ad38; color: #e2ad38; }
+.status-idle .status-dot { background: #8a929c; color: #8a929c; }
