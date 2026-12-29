@@ -9,6 +9,10 @@ var histlength=history.length;history.go(-histlength 2);
 </script>
 <h1 id=msgs>PS4 Exploit Host by GamerHack</h1>
 <hr>
+<div id="goldhenStatus" class="goldhen-status" role="status" aria-live="polite">
+  <span class="status-dot"></span>
+  <span id="goldhenStatusText">Checking console...</span>
+</div>
 <br>
 <div id=menu>
 <h1 style="font-size: 18px;color: yellow;">Select Your Firmware</h1>
@@ -46,6 +50,21 @@ function load_menu(){
 document.getElementById("menu").style.display = "block";
 document.getElementById("crypto").style.display = "none";
 }
+</script>
+<script>
+(function () {
+  var status = document.getElementById("goldhenStatus");
+  var label = document.getElementById("goldhenStatusText");
+  if (!status || !label) return;
+  var match = navigator.userAgent.match(/PlayStation 4[ /]([\\d.]+)/i);
+  if (match) {
+    status.className = "goldhen-status status-waiting";
+    label.textContent = "PS4 detected · Firmware " + match[1] + " · GoldHEN status updates in the host";
+  } else {
+    status.className = "goldhen-status status-idle";
+    label.textContent = "Waiting for a PS4 console";
+  }
+})();
 </script>
 </body>
 </html>
