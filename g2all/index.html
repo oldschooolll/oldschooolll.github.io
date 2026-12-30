@@ -8,55 +8,37 @@
 </head>
 <body>
 <main class="page">
-  <img class="hero-image" src="oldschool-background.webp" alt="Old School PlayStation Lounge">
+  <img class="poster" src="oldschool-background.webp" alt="Old School PlayStation Lounge">
   <div id="goldhenStatus" class="goldhen-status status-waiting" role="status" aria-live="polite">
-    <span class="status-dot"></span><span id="goldhenStatusText">GoldHEN is loading...</span>
+    <span class="status-dot"></span>
+    <span id="goldhenStatusText">GoldHEN is loading...</span>
   </div>
+  <div id="msgs" class="message" aria-live="polite">Loading GoldHEN... Please Wait</div>
 </main>
-<div id="msgs" aria-hidden="true">Loading GoldHEN v2.4b19.3... Please Wait</div>
 <script>
 var uaFull = navigator.userAgent;
-var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var match = uaFull.match(/PlayStation 4[ /]([\\d.]+)/i);
 var isPS4 = match !== null;
 var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
-
-function onScriptError() {
-  msgs.textContent = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
-}
-
+function onScriptError() { msgs.textContent = "Content not Found! - Clear Browser Data and Re-Install Cache ..."; }
 if (!isPS4) {
-  document.addEventListener("DOMContentLoaded", () => {
-    msgs.textContent = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
-  });
+  msgs.textContent = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
 } else if (window.applicationCache.status == "0") {
   if (fwNum == 5.05 || fwNum == 5.07) window.location.replace("cache505.html");
   else if (fwNum >= 7.00 && fwNum <= 8.52) window.location.replace("cache700.html");
   else if (fwNum >= 9.00 && fwNum <= 14.02) window.location.replace("cachewobkot.html");
-  else document.addEventListener("DOMContentLoaded", () => { msgs.textContent = "Unsupported Firmware: " + fwVersion; });
+  else msgs.innerHTML = 'Unsupported Firmware: <span class="bad-version">' + fwVersion + '</span>';
 } else {
   if (fwNum == 5.05 || fwNum == 5.07) {
-    var script = document.createElement("script");
-    script.src = "505/exploit.js";
-    script.onerror = onScriptError;
-    document.head.appendChild(script);
+    var script = document.createElement("script"); script.src = "505/exploit.js"; script.onerror = onScriptError; document.head.appendChild(script);
   } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-    var script = document.createElement("script");
-    script.type = "module";
-    script.src = "700/alert.js";
-    script.onerror = onScriptError;
-    document.head.appendChild(script);
+    var script = document.createElement("script"); script.type = "module"; script.src = "700/alert.js"; script.onerror = onScriptError; document.head.appendChild(script);
   } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-    var script = document.createElement("script");
-    script.src = "wobkot/main.js";
-    script.onerror = onScriptError;
-    script.onload = function () { setTimeout(function () { main(); }, 100); };
-    document.head.appendChild(script);
-  } else {
-    document.addEventListener("DOMContentLoaded", () => { msgs.textContent = "Unsupported Firmware: " + fwVersion; });
-  }
+    var script = document.createElement("script"); script.src = "wobkot/main.js"; script.onerror = onScriptError;
+    script.onload = function () { setTimeout(function () { main(); }, 100); }; document.head.appendChild(script);
+  } else msgs.textContent = "Unsupported Firmware: " + fwVersion;
 }
-
 (function () {
   var message = document.getElementById("msgs");
   var status = document.getElementById("goldhenStatus");
@@ -65,19 +47,16 @@ if (!isPS4) {
     var value = (message.textContent || "").trim();
     var lower = value.toLowerCase();
     status.className = "goldhen-status";
-    if (/goldhen.{0,30}(loaded|active)|successfully loaded|hen loaded|payload loaded/.test(lower)) {
-      status.classList.add("status-online");
-      label.textContent = "GoldHEN is active";
-    } else if (/error|not found|unsupported|failed|only for ps4|content not found/.test(lower)) {
-      status.classList.add("status-error");
-      label.textContent = value || "GoldHEN could not start";
+    if (/loaded|successfully loaded|goldhen.*loaded|hen enabled/.test(lower)) {
+      status.classList.add("status-online"); label.textContent = "GoldHEN is active";
+    } else if (/error|not found|unsupported|failed|only for ps4/.test(lower)) {
+      status.classList.add("status-error"); label.textContent = value || "GoldHEN could not start";
     } else {
-      status.classList.add("status-waiting");
-      label.textContent = value || "Waiting for GoldHEN...";
+      status.classList.add("status-waiting"); label.textContent = value || "Waiting for GoldHEN...";
     }
   }
   updateStatus();
-  new MutationObserver(updateStatus).observe(message, {childList:true, subtree:true, characterData:true});
+  new MutationObserver(updateStatus).observe(message, {childList:true,subtree:true,characterData:true});
 })();
 </script>
 </body>
